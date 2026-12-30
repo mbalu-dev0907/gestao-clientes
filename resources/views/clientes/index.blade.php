@@ -11,6 +11,11 @@
     <h1>Lista de Clientes</h1>
     <p><a href="/clientes/criar">+ Novo Cliente</a></p>
 
+    <form class="form-sair" method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit">Sair</button>
+    </form>
+
     <div class="pesquisa">
         <input type="text" id="pesquisa" placeholder="Pesquisar por nome, email ou telefone...">
     </div>
