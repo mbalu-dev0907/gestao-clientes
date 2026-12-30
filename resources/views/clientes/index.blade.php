@@ -36,11 +36,13 @@
             <td>{{ $cliente->telefone }}</td>
             <td>
                 <a href="/clientes/{{ $cliente->id }}/editar">Editar</a>
+                @if(auth()->user()->role === 'admin')
                 <form class="form-apagar" method="POST" action="/clientes/{{ $cliente->id }}">
                     @csrf
                     @method('DELETE')
                     <button type="submit">Apagar</button>
                 </form>
+                @endif
             </td>
         </tr>
         @endforeach

@@ -75,6 +75,8 @@ class ClienteController extends Controller
 
     public function destroy(Cliente $cliente)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $cliente->delete();
 
         return redirect('/clientes');
