@@ -17,6 +17,30 @@ class ClienteController extends Controller
         ]);
     }
 
+    public function exportar()
+    {
+        $clientes = Cliente::all();
+
+        return response()->streamDownload(function () use ($clientes) {
+            $ficheiro = fopen('php://output', 'w');
+
+            fwrite($ficheiro, "\xEF\xBB\xBF");
+
+            fputcsv($ficheiro, ['ID', 'Nome', 'Email', 'Telefone'], ';');
+
+            foreach ($clientes as $cliente) {
+                fputcsv($ficheiro, [
+                    $cliente->id,
+                    $cliente->nome,
+                    $cliente->email,
+                    $cliente->telefone,
+                ], ';');
+            }
+
+            fclose($ficheiro);
+        }, 'clientes.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
     public function create()
     {
         return view('clientes.create');

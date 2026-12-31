@@ -10,6 +10,7 @@
 <body>
     <h1>Lista de Clientes</h1>
     <p><a href="/clientes/criar">+ Novo Cliente</a></p>
+    <p><a href="/clientes/exportar">Exportar para Excel</a></p>
 
     <form class="form-sair" method="POST" action="{{ route('logout') }}">
         @csrf

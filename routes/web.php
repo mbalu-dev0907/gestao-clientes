@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/clientes', [ClienteController::class, 'index']);
+    Route::get('/clientes/exportar', [ClienteController::class, 'exportar']);
     Route::get('/clientes/criar', [ClienteController::class, 'create']);
     Route::post('/clientes', [ClienteController::class, 'store']);
     Route::get('/clientes/{cliente}/editar', [ClienteController::class, 'edit']);
